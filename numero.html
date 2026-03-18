@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numerología Cósmica - Descubre tu Destino</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --gold: #ffd700;
+            --purple: #9d4edd;
+            --text: #eaeaea;
+            --text-muted: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 3rem 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold) 0%, #ffed4e 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            margin-bottom: 0.5rem;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Input Section */
+        .input-section {
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .input-group input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            color: var(--text);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, #c73e54 100%);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(233, 69, 96, 0.4);
+        }
+
+        .calculate-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .calculate-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Results Section */
+        .results-section {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Number Cards */
+        .number-card {
+            background: rgba(26, 26, 46, 0.9);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .number-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: var(--gold);
+        }
+
+        .number-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .number-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .number-display {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+        }
+
+        .master-number {
+            color: var(--purple) !important;
+            text-shadow: 0 0 20px rgba(157, 78, 221, 0.5) !important;
+        }
+
+        .card-description {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 1;
+        }
+
+        .traits-list {
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .traits-list li {
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            position: relative;
+        }
+
+        .traits-list li::before {
+            content: '✦';
+            position: absolute;
+            left: -1.5rem;
+            color: var(--gold);
+        }
+
+        /* Featured Card (Life Path) */
+        .featured-card {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(48, 43, 99, 0.95) 100%);
+            border: 2px solid var(--gold);
+        }
+
+        .featured-card .number-display {
+            font-size: 5rem;
+        }
+
+        /* Compatibility Section */
+        .compatibility-section {
+            margin-top: 3rem;
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .compatibility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .compatibility-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .compatibility-item:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: scale(1.05);
+        }
+
+        .compatibility-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .compatibility-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-text {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 215, 0, 0.2);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo { font-size: 2.5rem; }
+            .input-section { padding: 2rem 1rem; }
+            .number-display { font-size: 2.5rem; }
+            .featured-card .number-display { font-size: 3.5rem; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <header>
+        <h1 class="logo">✦ Numerología Cósmica ✦</h1>
+        <p class="subtitle">Descubre los secretos de tu destino</p>
+    </header>
+
+    <div class="container">
+        <section class="input-section">
+            <div class="input-grid">
+                <div class="input-group">
+                    <label for="fullName">Nombre Completo de Nacimiento</label>
+                    <input type="text" id="fullName" placeholder="Ej: María José García López">
+                </div>
+                <div class="input-group">
+                    <label for="birthDate">Fecha de Nacimiento</label>
+                    <input type="date" id="birthDate">
+                </div>
+            </div>
+            <button class="calculate-btn" onclick="calculateNumerology()">
+                ✨ Revelar Mi Destino ✨
+            </button>
+        </section>
+
+        <div class="loading" id="loading">
+            <div class="loading-spinner"></div>
+            <p>Consultando los números cósmicos...</p>
+        </div>
+
+        <section class="results-section" id="results">
+            <div class="results-grid" id="resultsGrid">
+                <!-- Results will be inserted here -->
+            </div>
+
+            <div class="compatibility-section">
+                <h2 class="section-title">Números Compatibles</h2>
+                <div class="compatibility-grid" id="compatibilityGrid">
+                    <!-- Compatibility will be inserted here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p class="footer-text">Los números no mienten · Descubre tu verdad</p>
+    </footer>
+
+    <script>
+        // Create stars background
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        createStars();
+
+        // Numerology meanings database
+        const numerologyData = {
+            1: {
+                title: "El Líder",
+                description: "Eres un pionero natural con una fuerte voluntad y determinación. Tienes la capacidad de liderar y crear nuevos caminos.",
+                traits: ["Independiente", "Ambicioso", "Innovador", "Autoconfianza", "Originalidad"],
+                challenges: ["Tendencia a la arrogancia", "Dificultad para delegar", "Impaciencia"]
+            },
+            2: {
+                title: "El Diplomático",
+                description: "Eres un mediador nato con gran sensibilidad e intuición. Tu empatía te permite conectar profundamente con los demás.",
+                traits: ["Cooperativo", "Sensitivo", "Intuitivo", "Pacífico", "Detallista"],
+                challenges: ["Excesiva sensibilidad", "Indecisión", "Tendencia al sacrificio"]
+            },
+            3: {
+                title: "El Comunicador",
+                description: "Posees un don para la expresión creativa y la comunicación. Tu optimismo y alegría son contagiosos.",
+                traits: ["Creativo", "Optimista", "Sociable", "Expresivo", "Artístico"],
+                challenges: ["Dispersión", "Superficialidad", "Tendencia a exagerar"]
+            },
+            4: {
+                title: "El Constructor",
+                description: "Eres la roca sobre la que otros se apoyan. Tu disciplina y ética de trabajo son ejemplares.",
+                traits: ["Práctico", "Organizado", "Confiable", "Disciplinado", "Metódico"],
+                challenges: ["Rigidez", "Terquedad", "Tendencia al exceso de trabajo"]
+            },
+            5: {
+                title: "El Aventurero",
+                description: "La libertad es tu esencia. Eres versátil, adaptable y siempre buscas nuevas experiencias.",
+                traits: ["Versátil", "Curioso", "Adaptable", "Valiente", "Energético"],
+                challenges: ["Inquietud", "Impulsividad", "Tendencia al exceso"]
+            },
+            6: {
+                title: "El Nutridor",
+                description: "Tu misión es cuidar y proteger. Tienes un gran sentido de la responsabilidad y el amor incondicional.",
+                traits: ["Compasivo", "Responsable", "Protector", "Artístico", "Curador"],
+                challenges: ["Exceso de preocupación", "Control", "Tendencia al sacrificio"]
+            },
+            7: {
+                title: "El Buscador",
+                description: "Eres un analítico profundo con sed de conocimiento espiritual y científico. La verdad es tu búsqueda eterna.",
+                traits: ["Analítico", "Espiritual", "Introspectivo", "Saber", "Místico"],
+                challenges: ["Aislamiento", "Cinismo", "Exceso de análisis"]
+            },
+            8: {
+                title: "El Poderoso",
+                description: "Tienes una habilidad natural para los negocios y el liderazgo ejecutivo. El éxito material viene hacia ti.",
+                traits: ["Ambicioso", "Eficiente", "Autoritario", "Práctico", "Exitoso"],
+                challenges: ["Materialismo", "Autoritarismo", "Tendencia al control"]
+            },
+            9: {
+                title: "El Humanitario",
+                description: "Eres un alma universal con profunda compasión por la humanidad. Tu generosidad no conoce límites.",
+                traits: ["Compasivo", "Generoso", "Creativo", "Idealista", "Sabio"],
+                challenges: ["Exceso de sacrificio", "Melancolía", "Dificultad para soltar"]
+            },
+            11: {
+                title: "El Iluminado (Maestro)",
+                description: "Número Maestro de intuición elevada e iluminación espiritual. Eres un puente entre lo terrenal y lo divino.",
+                traits: ["Intuitivo", "Inspirador", "Visionario", "Espiritual", "Sensible"],
+                challenges: ["Ansiedad", "Nerviosismo", "Tensión emocional"]
+            },
+            22: {
+                title: "El Constructor Maestro",
+                description: "El Maestro Constructor puede manifestar grandes sueños en realidad. Tienes el poder de transformar el mundo.",
+                traits: ["Práctico", "Visionario", "Organizado", "Inspirador", "Poderoso"],
+                challenges: ["Presión extrema", "Perfeccionismo", "Miedo al fracaso"]
+            },
+            33: {
+                title: "El Maestro Maestro",
+                description: "El número más elevado, dedicado al servicio espiritual incondicional. Eres un maestro de maestros.",
+                traits: ["Compasivo", "Altruista", "Sanador", "Inspirador", "Cristico"],
+                challenges: ["Exceso de responsabilidad", "Agotamiento", "Expectativas elevadas"]
+            }
+        };
+
+        const compatibilityMatrix = {
+            1: [1, 3, 5],
+            2: [2, 4, 8],
+            3: [1, 3, 6],
+            4: [2, 4, 8],
+            5: [1, 5, 7],
+            6: [3, 6, 9],
+            7: [5, 7, 9],
+            8: [2, 4, 8],
+            9: [3, 6, 9],
+            11: [2, 11, 22],
+            22: [4, 11, 22],
+            33: [6, 9, 33]
+        };
+
+        function reduceToSingleDigit(num, allowMaster = true) {
+            if (allowMaster && (num === 11 || num === 22 || num === 33)) return num;
+            while (num > 9) {
+                num = num.toString().split('').reduce((a, b) => parseInt(a) + parseInt(b), 0);
+                if (allowMaster && (num === 11 || num === 22 || num === 33)) return num;
+            }
+            return num;
+        }
+
+        function calculateLifePath(date) {
+            const [year, month, day] = date.split('-').map(Number);
+            const sum = year + month + day;
+            return reduceToSingleDigit(sum);
+        }
+
+        function calculateExpression(name) {
+            const letterValues = {
+                'a': 1, 'b': 2, 'c': 3, 'd': 4, 'e': 5, 'f': 6, 'g': 7, 'h': 8, 'i': 9,
+                'j': 1, 'k': 2, 'l': 3, 'm': 4, 'n': 5, 'o': 6, 'p': 7, 'q': 8, 'r': 9,
+                's': 1, 't': 2, 'u': 3, 'v': 4, 'w': 5, 'x': 6, 'y': 7, 'z': 8
+            };
+
+            const cleanName = name.toLowerCase().replace(/[^a-z]/g, '');
+            let sum = 0;
+            for (let char of cleanName) {
+                if (letterValues[char]) sum += letterValues[char];
+            }
+            return reduceToSingleDigit(sum);
+        }
+
+        function calculateSoulUrge(name) {
+            const vowels = { 'a': 1, 'e': 5, 'i': 9, 'o': 6, 'u': 3 };
+            const cleanName = name.toLowerCase().replace(/[^a-z]/g, '');
+            let sum = 0;
+            for (let char of cleanName) {
+                if (vowels[char]) sum += vowels[char];
+            }
+            return reduceToSingleDigit(sum);
+        }
+
+        function calculatePersonality(name) {
+            const consonants = {
+                'b': 2, 'c': 3, 'd': 4, 'f': 6, 'g': 7, 'h': 8, 'j': 1, 'k': 2, 'l': 3,
+                'm': 4, 'n': 5, 'p': 7, 'q': 8, 'r': 9, 's': 1, 't': 2, 'v': 4, 'w': 5,
+                'x': 6, 'y': 7, 'z': 8
+            };
+            const cleanName = name.toLowerCase().replace(/[^a-z]/g, '');
+            let sum = 0;
+            for (let char of cleanName) {
+                if (consonants[char]) sum += consonants[char];
+            }
+            return reduceToSingleDigit(sum);
+        }
+
+        function calculateBirthday(day) {
+            return reduceToSingleDigit(day);
+        }
+
+        function calculatePersonalYear(date) {
+            const [year, month, day] = date.split('-').map(Number);
+            const currentYear = new Date().getFullYear();
+            const sum = day + month + currentYear;
+            return reduceToSingleDigit(sum);
+        }
+
+        function createCard(number, type, isFeatured = false) {
+            const data = numerologyData[number] || numerologyData[reduceToSingleDigit(number, false)];
+            const isMaster = number === 11 || number === 22 || number === 33;
+
+            return `
+                <div class="number-card ${isFeatured ? 'featured-card' : ''}">
+                    <div class="card-header">
+                        <h3 class="card-title">${type}</h3>
+                        <div class="number-display ${isMaster ? 'master-number' : ''}">${number}</div>
+                    </div>
+                    <div class="card-description">
+                        <p><strong>${data.title}</strong></p>
+                        <p>${data.description}</p>
+                        <ul class="traits-list">
+                            ${data.traits.map(trait => `<li>${trait}</li>`).join('')}
+                        </ul>
+                        ${isFeatured ? `<p style="margin-top: 1rem; font-style: italic; color: var(--gold);">Desafíos: ${data.challenges.join(', ')}</p>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function calculateNumerology() {
+            const name = document.getElementById('fullName').value;
+            const date = document.getElementById('birthDate').value;
+
+            if (!name || !date) {
+                alert('Por favor, completa todos los campos');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+
+            // Simulate calculation delay
+            setTimeout(() => {
+                const lifePath = calculateLifePath(date);
+                const expression = calculateExpression(name);
+                const soulUrge = calculateSoulUrge(name);
+                const personality = calculatePersonality(name);
+                const birthday = calculateBirthday(parseInt(date.split('-')[2]));
+                const personalYear = calculatePersonalYear(date);
+
+                const resultsGrid = document.getElementById('resultsGrid');
+                resultsGrid.innerHTML = `
+                    ${createCard(lifePath, 'Número del Camino de Vida', true)}
+                    ${createCard(expression, 'Número de Expresión')}
+                    ${createCard(soulUrge, 'Número del Impulso del Alma')}
+                    ${createCard(personality, 'Número de Personalidad')}
+                    ${createCard(birthday, 'Número del Día de Nacimiento')}
+                    ${createCard(personalYear, 'Año Personal 2026')}
+                `;
+
+                // Compatibility
+                const compatibleNumbers = compatibilityMatrix[lifePath] || [1, 5, 7];
+                const compatibilityGrid = document.getElementById('compatibilityGrid');
+                compatibilityGrid.innerHTML = compatibleNumbers.map(num => `
+                    <div class="compatibility-item">
+                        <div class="compatibility-number">${num}</div>
+                        <div class="compatibility-label">${numerologyData[num]?.title || 'Número ' + num}</div>
+                    </div>
+                `).join('');
+
+                // Hide loading and show results
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('results').style.display = 'block';
+
+                // Scroll to results
+                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+            }, 2000);
+        }
+
+        // Enter key support
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calculateNumerology();
+        });
+    </script>
+</body>
+</html>
